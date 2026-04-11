@@ -1,0 +1,56 @@
+<div class="stagger-wrapper">
+  <!-- Dynamic Background Text (Light Variant) -->
+  <div class="matrix-bg-text light">SUCCESS</div>
+
+  <div class="stagger-header">
+    <p class="section-eyebrow">Public Opinion</p>
+    <h2 class="stagger-massive">Testimonials</h2>
+  </div>
+
+  <div class="stagger-container">
+    <div
+      *ngFor="let t of testimonials; let i = index"
+      class="card-kinetic"
+      [class.center]="getPosition(i) === 0"
+      [class.side]="getPosition(i) !== 0"
+      [ngStyle]="{
+        width: cardSizeWidth + 'px',
+        height: cardSizeHeight + 'px',
+        transform: 'translate(-50%, -50%) translateX(' + (getPosition(i) * (cardSizeWidth / 1.4)) + 'px) scale(' + (getPosition(i) === 0 ? 1 : 0.8) + ')',
+        opacity: (getPosition(i) === 0 ? 1 : Math.abs(getPosition(i)) > 1 ? 0 : 0.4),
+        'z-index': (getPosition(i) === 0 ? 100 : 50 - Math.abs(getPosition(i)))
+      }"
+      (click)="handleMove(getPosition(i))"
+    >
+      <div class="card-glow-border"></div>
+      
+      <div class="card-header">
+        <div class="author-circle">
+          <img [src]="t.imgSrc" alt="{{t.by}}" />
+        </div>
+        <div class="author-info">
+          <span class="author-name">{{ t.by }}</span>
+          <span class="author-label">{{ t.label }}</span>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <p class="card-quote">"{{ t.testimonial }}"</p>
+      </div>
+
+      <div class="card-footer">
+        <div class="stars">★★★★★</div>
+        <div class="verified-tag">Google Review</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls-area">
+    <button class="nav-btn prev" (click)="handleMove(-1)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <button class="nav-btn next" (click)="handleMove(1)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+  </div>
+</div>
